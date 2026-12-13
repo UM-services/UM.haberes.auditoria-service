@@ -2,31 +2,33 @@
 
 [![UM.haberes.aud.rest CI](https://github.com/UM-services/UM.haberes.auditoria-service/actions/workflows/maven.yml/badge.svg?branch=main)](https://github.com/UM-services/UM.haberes.auditoria-service/actions/workflows/maven.yml)
 ![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1.2-6DB33F?logo=springboot&logoColor=white)
-![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2025.1.4-6DB33F?logo=spring&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.0-6DB33F?logo=springboot&logoColor=white)
+![Spring Cloud](https://img.shields.io/badge/Spring%20Cloud-2026.0.0-6DB33F?logo=spring&logoColor=white)
 ![Spring Security](https://img.shields.io/badge/Spring%20Security-6DB33F?logo=springsecurity&logoColor=white)
 ![MySQL Connector/J](https://img.shields.io/badge/MySQL%20Connector%2FJ-26.10.0-4479A1?logo=mysql&logoColor=white)
-![SpringDoc OpenAPI](https://img.shields.io/badge/SpringDoc%20OpenAPI-3.1.1-blue)
+![SpringDoc OpenAPI](https://img.shields.io/badge/SpringDoc%20OpenAPI-3.3.0-blue)
 ![Log4j2](https://img.shields.io/badge/Log4j2-red)
+![JUnit](https://img.shields.io/badge/JUnit-6.1.3-25A162?logo=junit5&logoColor=white)
 ![Apache Maven](https://img.shields.io/badge/Apache%20Maven-C71A36?logo=apachemaven&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
 ## Descripción
 Servicio de auditoría para el sistema de haberes de la Universidad de Mendoza. Este microservicio se encarga de registrar y gestionar las operaciones de auditoría relacionadas con las transacciones y modificaciones en el sistema de haberes.
 
-Versión actual: **1.0.1** (ver [CHANGELOG.md](CHANGELOG.md)).
+Versión actual: **1.0.2** (ver [CHANGELOG.md](CHANGELOG.md)).
 
 ## Tecnologías
 - Java 25
-- Spring Boot 4.1.2
-- Spring Cloud 2025.1.4 (Consul discovery)
+- Spring Boot 4.2.0
+- Spring Cloud 2026.0.0 (Consul discovery)
 - Spring Boot Actuator
 - Maven 3.8.8
 - MySQL Connector/J 26.10.0
-- SpringDoc OpenAPI 3.1.1
+- SpringDoc OpenAPI 3.3.0
 - Spring Security
 - Lombok
 - Log4j2
+- JUnit 6 (vía `spring-boot-starter-test`)
 - GitHub Actions (CI/CD con SonarCloud)
 - JaCoCo (cobertura de código)
 
