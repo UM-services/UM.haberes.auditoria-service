@@ -5,6 +5,20 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] - 2026-12-13
+
+### Cambiado
+- build: Spring Boot de 4.1.2 a 4.2.0 (basado en `pom.xml` y `git diff HEAD`).
+- build: Spring Cloud de 2025.1.4 a 2026.0.0; `spring-cloud-starter-consul-discovery` y
+  `spring-cloud-starter-bootstrap` resuelven contra el BOM 2026.0.0 (`spring-cloud-consul` 5.1.0),
+  sin cambios en el registro en Consul ni en el health check.
+- build: SpringDoc OpenAPI de 3.1.1 a 3.3.0.
+- build: JaCoCo de 0.8.15 a 0.8.16.
+- build: se quita la versión fijada de MySQL Connector/J para dejarla administrada por el BOM de
+  Spring Boot; la versión resuelta no cambia (Spring Boot 4.2.0 administra `mysql.version` 26.10.0).
+- build: se quita el override de `commons-lang3` en `dependencyManagement`; el BOM de Spring Boot
+  4.2.0 ya administra 3.21.0, por lo que la versión resuelta tampoco cambia.
+
 ## [1.0.1] - 2026-11-08
 
 ### Cambiado
