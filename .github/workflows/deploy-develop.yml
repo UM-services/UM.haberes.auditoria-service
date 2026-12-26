@@ -31,6 +31,14 @@ jobs:
       - name: Verify with Maven
         run: mvn -B verify
 
+      - name: Upload JAR artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+        uses: actions/upload-artifact@v7
+        with:
+          name: haberes-auditoria-jar
+          path: target/um.haberes.auditoria-service.jar
+          retention-days: 1
+
   build-image:
     name: Build and publish develop image
     needs: verify
@@ -44,6 +52,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+
+      - name: Download JAR artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: haberes-auditoria-jar
+          path: target
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v4
