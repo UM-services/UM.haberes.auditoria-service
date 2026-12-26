@@ -15,7 +15,7 @@
 ## Descripción
 Servicio de auditoría para el sistema de haberes de la Universidad de Mendoza. Este microservicio se encarga de registrar y gestionar las operaciones de auditoría relacionadas con las transacciones y modificaciones en el sistema de haberes.
 
-Versión actual: **1.0.2** (ver [CHANGELOG.md](CHANGELOG.md)).
+Versión actual: **1.0.3** (ver [CHANGELOG.md](CHANGELOG.md)).
 
 ## Tecnologías
 - Java 25
@@ -113,7 +113,10 @@ mvn spring-boot:run
 ```
 
 ### Docker
+La imagen es runtime-only y no compila dentro de Docker: primero se genera el JAR y luego se
+construye la imagen, que copia `target/um.haberes.auditoria-service.jar`:
 ```bash
+mvn -DskipTests package
 docker build -t um-haberes-auditoria .
 docker run -p 8210:8210 -e APP_SERVER=192.168.201.132:3306 um-haberes-auditoria
 ```
