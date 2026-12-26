@@ -5,6 +5,27 @@ Todos los cambios notables en este proyecto serán documentados en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-26
+
+### Cambiado
+- build: `Dockerfile` pasa a imagen runtime-only (`eclipse-temurin:25-jre-alpine`) que copia
+  `target/um.haberes.auditoria-service.jar` ya compilado, en lugar de compilar con Maven dentro
+  de Docker (basado en `Dockerfile` y `git diff HEAD`).
+- build: `.dockerignore` reduce el contexto a lo mínimo y excluye `target/*` salvo el JAR de la
+  aplicación; también excluye `docs`, `graphify-out`, `src`, `pom.xml` y archivos de entorno
+  (basado en `.dockerignore` y `git diff HEAD`).
+- ci: los workflows `maven.yml`, `deploy-develop.yml` y `deploy-staging.yml` suben el JAR como
+  artefacto en la rama correspondiente y el job `build-image` lo descarga en `target/` antes del
+  build de la imagen; en `maven.yml`, `build-image` ahora depende de `build-and-analyze` (basado
+  en `.github/workflows/*.yml` y `git diff HEAD`).
+- ci: `generate-docs.yml` actualiza `actions/upload-pages-artifact` de v4 a v5 (basado en
+  `.github/workflows/generate-docs.yml` y `git diff HEAD`).
+- test: el datasource H2 de tests usa un nombre de base único por contexto de Spring
+  (`jdbc:h2:mem:testdb_${random.uuid}`) para evitar que el `create-drop` de un contexto vacíe la
+  base de otro en la misma JVM (basado en `src/test/resources/application.yml` y `git diff HEAD`).
+
+Sin cambios en la API pública ni en el contrato de comportamiento del servicio (release patch).
+
 ## [1.0.2] - 2026-12-13
 
 ### Cambiado
